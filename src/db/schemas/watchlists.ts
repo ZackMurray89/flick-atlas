@@ -13,10 +13,7 @@ export const watchlists = pgTable(
     mediaId: uuid("media_id")
       .references(() => media.id, { onDelete: "cascade" })
       .notNull(),
-    createdAt: timestamp("created_at")
-      .$defaultFn(() => new Date())
-      .notNull(),
-    updatedAt: timestamp("updated_at")
+    createdAt: timestamp("created_at", { withTimezone: true })
       .$defaultFn(() => new Date())
       .notNull(),
   },

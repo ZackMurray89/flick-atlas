@@ -6,11 +6,10 @@ import {
   date,
   timestamp,
   uniqueIndex,
-  pgEnum,
+  index,
 } from "drizzle-orm/pg-core";
 
-const mediaTypes = ["movie", "tv"] as const;
-const mediaTypeEnum = pgEnum("media_type_enum", mediaTypes);
+import { mediaTypeEnum } from "../enums/mediaTypeEnum";
 
 export const media = pgTable(
   "media",
@@ -30,5 +29,7 @@ export const media = pgTable(
   },
   (table) => [
     uniqueIndex("media_tmdb_type_unique").on(table.tmdbId, table.type),
+    index("media_type_idx").on(table.type),
+    index("media_type_created_at_idx").on(table.type, table.createdAt),
   ]
 );

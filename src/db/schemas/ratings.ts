@@ -4,10 +4,12 @@ import {
   integer,
   timestamp,
   uniqueIndex,
+  check,
 } from "drizzle-orm/pg-core";
 
 import { users } from "./users";
 import { media } from "./media";
+import { sql } from "drizzle-orm";
 
 export const ratings = pgTable(
   "ratings",
@@ -29,5 +31,9 @@ export const ratings = pgTable(
   },
   (table) => [
     uniqueIndex("ratings_user_media_unique").on(table.userId, table.mediaId),
+    check(
+      "ratings_value_check",
+      sql`${table.value} >= 1 AND ${table.value} <= 5`
+    ),
   ]
 );

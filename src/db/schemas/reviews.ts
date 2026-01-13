@@ -10,7 +10,7 @@ import { users } from "./users";
 import { media } from "./media";
 
 export const reviews = pgTable(
-  "review",
+  "reviews",
   {
     id: uuid("id").defaultRandom().primaryKey(),
     userId: uuid("user_id")
@@ -20,7 +20,7 @@ export const reviews = pgTable(
       .references(() => media.id, { onDelete: "cascade" })
       .notNull(),
     content: text("content").notNull(),
-    createdAt: timestamp("created_at")
+    createdAt: timestamp("created_at", { withTimezone: true })
       .$defaultFn(() => new Date())
       .notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true })
