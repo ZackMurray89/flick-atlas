@@ -8,7 +8,7 @@ type ContentProps = {
 
 export function Content({ children }: ContentProps) {
   return (
-    <PageContainer>
+    <PageContainer as="main">
       <section className="py-10 sm:py-14 lg:py-20">{children}</section>
     </PageContainer>
   );
